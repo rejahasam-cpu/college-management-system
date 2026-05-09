@@ -1,0 +1,15 @@
+C:\Users\Hasam Reja\college-management-system\about.html
+C:\Users\Hasam Reja\college-management-system\admin.html
+C:\Users\Hasam Reja\college-management-system\attendance.html
+C:\Users\Hasam Reja\college-management-system\contact.html
+C:\Users\Hasam Reja\college-management-system\dashboard.html
+C:\Users\Hasam Reja\college-management-system\fees.html
+C:\Users\Hasam Reja\college-management-system\index.html
+C:\Users\Hasam Reja\college-management-system\notice.html
+C:\Users\Hasam Reja\college-management-system\profile.html
+C:\Users\Hasam Reja\college-management-system\result.html
+C:\Users\Hasam Reja\college-management-system\script.js
+C:\Users\Hasam Reja\college-management-system\settings.html
+C:\Users\Hasam Reja\college-management-system\student.html
+C:\Users\Hasam Reja\college-management-system\style.css
+C:\Users\Hasam Reja\college-management-system\teacher.html
