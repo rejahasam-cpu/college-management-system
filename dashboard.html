@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Brainware University</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="student.html">🎓 Students</a>
+    <a href="teacher.html">👨‍🏫 Teachers</a>
+    <a href="admin.html">🛠 Admin</a>
+    <a href="result.html">📊 Results</a>
+    <a href="attendance.html">📅 Attendance</a>
+    <a href="fees.html">💳 Fees</a>
+    <a href="notice.html">📢 Notice</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="settings.html">⚙ Settings</a>
+    <a href="about.html">ℹ About</a>
+    <a href="contact.html">📞 Contact</a>
+   <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h3>Welcome, Hasam Reja👋</h3>
+        <div class="right-top">
+            <span id="clock">00:00:00</span>
+          <div class="profile-circle">
+   <img src="c:\Users\Hasam Reja\OneDrive\Documents\New folder\Hasam.jpg.jpeg" alt="profile">
+</div> 
+        </div>
+    </div>
+
+ <h1>🚀 Brainware University Dashboard</h1>
+<p>Smart College Management System | BTech CSE AI & ML</p>
+
+<div class="cards">
+
+<a href="student.html" class="card">🎓 Students <br><span>560</span></a>
+
+<a href="teacher.html" class="card">👨‍🏫 Teachers <br><span>62</span></a>
+
+<a href="fees.html" class="card">💰 Fees Paid <br><span>Full Paid</span></a>
+
+<a href="attendance.html" class="card">📊 Attendance <br><span>75%</span></a>
+
+<a href="result.html" class="card">📄 SGPA <br><span>7.45</span></a>
+
+<a href="notice.html" class="card">📢 Notice <br><span>2 New</span></a>
+
+</div>
+
+</div>
+<div class="chart-box">
+<h2>📊 College Analytics</h2>
+
+<div class="bar-wrap">
+<p>Students</p>
+<div class="bar"><span style="width:88%;">560</span></div>
+
+<p>Teachers</p>
+<div class="bar"><span style="width:62%;">62</span></div>
+
+<p>Attendance</p>
+<div class="bar"><span style="width:75%;">75%</span></div>
+
+<p>Fees Paid</p>
+<div class="bar"><span style="width:100%;">100%</span></div>
+</div>
+
+</div>
+<div class="live-graph">
+<h2>📈 Live Performance Graph</h2>
+
+<div class="graph-area">
+<div class="line l1"></div>
+<div class="line l2"></div>
+<div class="line l3"></div>
+<div class="line l4"></div>
+<div class="line l5"></div>
+</div>
+
+</div>
+<script>
+function updateClock(){ 
+    let now = new Date();
+    document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

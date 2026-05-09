@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-content">
+
+<h1>🎓 Student Management</h1>
+<h2>Total Students: <span id="total-count">0</span></h2>
+<div class="student-form">
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="roll" placeholder="Roll Number">
+<button onclick="addStudent()">Add Student</button>
+</div>
+
+<input type="text" id="search" placeholder="Search Student..." onkeyup="searchStudent()">
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="student-list"></tbody>
+</table>
+
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function saveData(){
+localStorage.setItem("students", JSON.stringify(students));
+}
+
+function showStudents(){
+let list = document.getElementById("student-list");
+list.innerHTML = "";
+
+students.forEach((s,index)=>{
+list.innerHTML += `
+<tr>
+<td>${s.name}</td>
+<td>${s.roll}</td>
+<td><button onclick="deleteStudent(${index})">Delete</button></td>
+</tr>`;
+});
+}
+
+function addStudent(){
+let name = document.getElementById("name").value;
+let roll = document.getElementById("roll").value;
+
+if(name=="" || roll=="") return;
+
+students.push({name,roll});
+saveData();
+showStudents();
+
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+}
+
+function deleteStudent(index){
+students.splice(index,1);
+saveData();
+showStudents();
+}
+function editStudent(index){
+
+let newName = prompt("Enter New Name:", students[index].name);
+let newRoll = prompt("Enter New Roll:", students[index].roll);
+
+if(newName && newRoll){
+students[index].name = newName;
+students[index].roll = newRoll;
+
+saveData();
+showStudents();
+}
+
+}
+function searchStudent(){
+let value = document.getElementById("search").value.toLowerCase();
+
+let rows = "";
+students.filter(s=>s.name.toLowerCase().includes(value) || s.roll.includes(value))
+.forEach((s,index)=>{
+rows += `
+<tr>
+<td>${s.name}</td>
+<td>${s.roll}</td>
+<td>
+<button onclick="editStudent(${index})">Edit</button>
+<button onclick="deleteStudent(${index})">Delete</button>
+</td>
+</tr>`;
+});
+document.getElementById("student-list").innerHTML = rows;
+document.getElementById("total-count").innerText = students.length;
+}
+
+
+showStudents();
+</script>
+
+</body>
+</html>

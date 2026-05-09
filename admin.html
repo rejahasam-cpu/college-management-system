@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar"></div>
+    <h2>Admin Panel</h2>
+
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="#">👨‍🎓 Students</a>
+    <a href="#">💰 Fees</a>
+    <a href="#">📢 Notice</a>
+    <a href="#">⚙ Settings</a>
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h3>Welcome Hasam Reja 👑👑</h3>
+        <div class="right-top">
+            <span id="clock">00:00:00</span>
+            <div class="profile-circle">A</div>
+        </div>
+    </div>
+
+    <h1><h1>Brainware University Admin Panel</h1></h1>
+    <p><p>Manage complete Brainware University system</p></p>
+
+    <div class="cards">
+        <div class="card">👨‍🎓 Total Students: 560</div>
+        <div class="card">👨‍🏫 Teachers: 62</div>
+        <div class="card">💰 Fees Pending: Fees Paid: Full Paid</div>
+        <div class="card">📢 Department: BTech CSE AI&ML</div>
+        <div class="card">📄 CGPA: 7.45 SGPA</div>
+        <div class="card">🛡 HOD: Dr. Shivnath Ghosh</div>
+    </div>
+
+</div>
+</body>
+</html>
+<script>
+function updateClock(){
+    let now = new Date();
+    document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
